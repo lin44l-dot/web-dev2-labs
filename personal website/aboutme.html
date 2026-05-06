@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Website </title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.css">
+  <link rel="stylesheet" href="css/semantic.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="ui grid container">
+    <div id="container">
+      <header>
+        <h1>About Me</h1>
+
+
+
+      </header>
+
+
+      <nav>
+        <ul>
+          <li><a href="index.html" id="linkhome">Home</a></li>
+          <li><a href="aboutme.html" id="linkabout">About Me</a></li>
+          <li><a href="hobbies.html" id="linkhobbie">Hobbies</a></li>
+          <li><a href="travelling.html" id="linktravel">Places Travelled </a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+
+        </ul>
+      </nav>
+
+
+
+      <main>
+
+        <p>I'm Lina I'm 18 years old, I hvae two sister both are younger than me.
+          I live in kilkenny and I currently go to college in South East Technological College(SETU for short) in
+          waterford,
+          and I'm currnetly doing Software System Development
+          I'm only in my first year so far so but im enjoying the classes, I enjoy programming and web development the
+          most so far.
+          In the future I really Hope that I can move to Singapore since thats where I really want to be once I finally
+          get a job and can settle somewhere, I chose singapore because of the weather its very warm in winter time
+          which is very benificial to me since I get sick really easily especially from the cold and its a very safe and
+          clean country and very good in tech which is why I would like to live there.
+          The country itself looks really nice.
+
+        </p>
+        <h2>Singapore</h2>
+        <section class="ui column">
+          <div class="photos">
+
+            <figure class="img-container">
+              <img src="images/singapore.jpg" alt="singapore" class="base">
+              <img src="images/singapore-hover.jpg" alt="singapore" class="hover">
+            </figure>
+
+            <figure class="img-container">
+              <img src="images/singapore2.jpg" alt="singapore" class="base">
+              <img src="images/singapore2-hover.jpg" alt="singapore" class="hover">
+            </figure>
+
+            <figure class="img-container">
+              <img src="images/singapore 3.jpg" alt="singapore" class="base">
+              <img src="images/singapore3-hover.jpg" alt="singapore" class="hover">
+            </figure>
+
+          </div>
+        </section>
+        <p> Look at these photos who wouldnt want to live in Singapore because i would give a arm and a leg to move
+          there</p>
+      </main>
+
+
+
+      <h2> Info about the website and dataset</h2>
+      <p> This website is to display who i am and what ui like and just to share who i am.
+        The dataset in this website stores the users comments the info it carries is the users name and the comment
+        message that they made </p>
+      <h2>Leave a Comment</h2>
+
+      <input type="text" id="name" placeholder="Your name">
+      <textarea id="message" placeholder="Your comment"></textarea>
+      <button onclick="addComment()">Post Comment</button>
+
+      <div id="comments"></div>
+
+
+      <script>
+        const comments = [];
+
+        const btn = document.querySelector("#btn");
+        const nameInput = document.querySelector("#name");
+        const messageInput = document.querySelector("#message");
+        const container = document.querySelector("#comments");
+
+        const addComment = () => {
+          const name = nameInput.value.trim();
+          const message = messageInput.value.trim();
+
+          if (!name || !message) return;
+
+          const comment = {
+            name: name,
+            message: message,
+            date: new Date().toLocaleString()
+          };
+
+          comments.unshift(comment);
+
+          nameInput.value = "";
+          messageInput.value = "";
+
+          renderComments();
+        };
+
+        const renderComments = () => {
+          container.innerHTML = "";
+          comments.forEach(c => {
+            const div = document.createElement("div");
+            div.style.color = "white";
+            div.innerHTML = `<b>${c.name}</b> (${c.date})<br>${c.message}`;
+            container.appendChild(div);
+          });
+        };
+
+        btn.addEventListener("click", addComment);
+        const containers = document.querySelectorAll(".img-container");
+
+        containers.forEach(container => {
+          container.addEventListener("mouseenter", () => {
+            container.querySelector(".base").style.opacity = "0";
+            container.querySelector(".hover").style.opacity = "1";
+          });
+
+          container.addEventListener("mouseleave", () => {
+            container.querySelector(".base").style.opacity = "1";
+            container.querySelector(".hover").style.opacity = "0";
+          });
+        });
+      </script>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.js"></script>
+  <script src="js/semantic.min.js"></script>
+</body>
+
+</html>

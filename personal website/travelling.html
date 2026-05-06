@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Website </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.css">
+  <link rel="stylesheet" href="css/semantic.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+
+
+
+</head>
+
+<body>
+  <div class="ui grid container">
+    <div id="container">
+      <header class="ui sixteen wide column">
+        <h1>Places I Travelleed </h1>
+
+
+
+      </header>
+
+
+      <nav>
+        <ul>
+          <li><a href="index.html" id="linkhome">Home</a></li>
+          <li><a href="aboutme.html" id="linkabout">About Me</a></li>
+          <li><a href="hobbies.html" id="linkhobbie">Hobbies</a></li>
+          <li><a href="travelling.html" id="linktravel">Places Travelled </a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+          
+        </ul>
+      </nav>
+
+
+      <main class="ui container">
+        <h2>Travelling</h2>
+        <p>I travel alot since my family is from Morocco so we go every summer, while we travel to Mororcco we will
+          usually have a layover flight to different countries.
+          Alot of my cousins also live in different countries so I get the opportunity to go and visit them there every
+          once and a while.</p>
+        <h2>Countries I vistited </h2>
+       
+
+
+        <div class="ui container">
+
+          <img id="mainImage" src="images/tangier.jpg" class="ui fluid image main-image" alt="Travel image">
+
+          <h3 id="imageTitle">Morocco</h3>
+
+          <p id="imageText">
+            This is Morocco. I visit every summer because my family is from there. I really enjoy Tangier for its
+            beaches, nightlife, and warm atmosphere.
+          </p>
+
+          <div class="thumbs">
+
+            <img src="images/tangier.jpg" data-title="Morocco"
+              data-text="This is Morocco. I visit every summer because my family is from there. I really enjoy Tangier for its beaches, nightlife, and warm atmosphere."
+              class="thumb active">
+
+            <img src="images/valencia.jpg" data-title="Spain"
+              data-text="I really liked Valencia because of its architecture, weather, and easy transport. The nightlife is also very enjoyable."
+              class="thumb">
+
+            <img src="images/London.jpg" data-title="England"
+              data-text="I visited London with my dad and sister. I enjoyed the halal food options and exploring the city with family."
+              class="thumb">
+
+            <img src="images/porto.jpg" data-title="Portugal"
+              data-text="Porto was beautiful and relaxing. The ride over the city and the cooler weather made it very enjoyable."
+              class="thumb">
+
+          </div>
+
+        </div>
+      </main>
+      <script>const mainImage = document.querySelector("#mainImage");
+        const imageTitle = document.querySelector("#imageTitle");
+        const imageText = document.querySelector("#imageText");
+        const thumbs = document.querySelectorAll(".thumb");
+
+        thumbs.forEach(thumb => {
+          thumb.addEventListener("click", () => {
+
+            thumbs.forEach(t => t.classList.remove("active"));
+            thumb.classList.add("active");
+
+            mainImage.style.opacity = "0";
+
+            setTimeout(() => {
+              mainImage.src = thumb.src;
+              imageTitle.textContent = thumb.dataset.title;
+              imageText.textContent = thumb.dataset.text;
+              mainImage.style.opacity = "1";
+            }, 200);
+
+          });
+        });
+        </script>
+
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.js"></script>
+
+
+  <script src="js/semantic.min.js"></script>
+</body>
+
+</html>

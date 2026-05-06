@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Website </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.css">
+  <link rel="stylesheet" href="css/semantic.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+<body>
+  <div class="ui grid container">
+    <div id="container">
+
+      <header>
+        <h1>Hobbies</h1>
+      </header>
+
+      <nav class="sixteen wide column">
+        <ul>
+          <li><a href="index.html" id="linkhome">Home</a></li>
+          <li><a href="aboutme.html" id="linkabout">About Me</a></li>
+          <li><a href="hobbies.html" id="linkhobbie">Hobbies</a></li>
+          <li><a href="travelling.html" id="linktravel">Places Travelled</a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+
+        </ul>
+      </nav>
+
+      <main class="sixteen wide column">
+
+        <h2>My Hobbies</h2>
+        <p>I have a few hobbies such as...</p>
+        <ul>
+          <li>Gamming</li>
+          <li>Watching movies</li>
+          <li>Drawing</li>
+          <li>Hanging out with friends</li>
+        </ul>
+
+        <h2>Movies</h2>
+        <h3>These Are My Favourite Movies</h3>
+
+        <button id="toggleForm" class="ui primary button">Add Movie</button>
+        <div class="ui container">
+          <div class="ui segment">
+            <div class="ui action input">
+              <input type="text" id="searchInput" placeholder="Search titles...">
+              <select id="sortSelect" class="ui compact selection dropdown">
+                <option value="title-asc">Title (A-Z)</option>
+                <option value="year-desc">Newest</option>
+                <option value="year-asc">Oldest</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="movieDisplay" class="ui stackable three cards"></div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/handlebars@latest/dist/handlebars.js"></script>
+
+        <script id="movie-template" type="text/x-handlebars-template">
+  {{#each this}}
+  <div class="ui card">
+    <div class="hero-section">
+      <div class="img-container">
+      <img src="{{base}}" alt="{{title}}" class="base">
+      <img src="{{hover}}" alt="{{title}}" class="hover">
+    </div>
+    <div class="content">
+      <div class="header">{{title}}</div>
+      <div class="meta">
+        <span class="date">Released in {{year}}</span>
+      </div>
+      <div class="description">
+        Directed by {{director}}
+      </div>
+    </div>
+    <div class="extra content">
+      <button class="ui mini fluid red button delete-btn" data-index="{{@index}}">
+        <i class="trash icon"></i> Remove
+      </button>
+    </div>
+  </div>
+  </div>
+  {{/each}}
+</script>
+
+        <dialog id="movieDialog">
+          <form id="movieForm" class="ui form">
+
+            <div class="field">
+              <label>Title</label>
+              <input type="text" name="title" required>
+            </div>
+
+            <div class="field">
+              <label>Director</label>
+              <input type="text" name="director" required>
+            </div>
+
+            <div class="field">
+              <label>Year</label>
+              <input type="number" name="year" required>
+            </div>
+
+            <div class="field">
+              <label>Image (base)</label>
+              <input type="text" name="base" required>
+            </div>
+
+            <div class="field">
+              <label>Image (hover)</label>
+              <input type="text" name="hover" required>
+            </div>
+
+            <button type="submit" class="ui green button">Add</button>
+            <button type="reset" class="ui button">Clear</button>
+            <button type="button" id="closeDialog" class="ui red button">Close</button>
+
+          </form>
+
+        </dialog>
+
+        <h2>Games</h2>
+        <h3>These Are My Favourite Games</h3>
+
+        <div class="photos">
+          <figure>
+            <img src="images/sims.jpg" alt="Sims 4" width="200" height="200" class="ui fuild ">
+            <figcaption>
+              <blockquote>Sims4</blockquote>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/roblox.jpg" alt="Roblox" width="200" height="200" class="ui fluid ">
+            <figcaption>
+              <blockquote>Roblox</blockquote>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/Valorant.jpg" alt="Valorant" width="200" height="200" class="ui fluid   ">
+            <figcaption>
+              <blockquote>Valorant</blockquote>
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2>Drawing</h2>
+        <p>I like drawing alot done it since I was a kid and I continue too do it as a side hobby I sadly dont have any
+          photos to share since I lost most of them and the recent drawings ive made arent really serious its just
+          something I enjoy to do to pass the time in class in my regular life or in the plane when I'm travelling.</p>
+
+        <h2>Hanging Out With My friends</h2>
+        <p>I like hanging out with my friends we usually go out to eat and just do some stupid stuff or go to the arcade
+          we have in kilkenny and play some games which is fun. I sadly dont get to see my friends much since we all
+          split up for college and now live very far from me, my friend Maja moved to Poland, Malak(my cousin) moved to
+          Derry, Isabella is in Shannon and my friend Marina is planning to move to Malaysia to study. I do wish them
+          the best of luck and I do hope we can hang out again once college is over.</p>
+
+      </main>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.js"></script>
+  <script src="js/semantic.min.js"></script>
+  <script>
+    let movies = JSON.parse(localStorage.getItem("movies")) || [
+      { title: "Fight Club", director: "Dave Fincher", year: 1999, base: "images/Fightclub.jpg", hover: "images/Fightclub-hover.jpg" },
+      { title: "Nerve", director: "Henry Joost", year: 2016, base: "images/Nerve.jpg", hover: "images/Nerve-hover.jpg" },
+      { title: "Primal Fear", director: "William Diehl & Gregory Hoblit", year: 1996, base: "images/Primal fear.jpg", hover: "images/Primal-hover.jpg" }
+    ];
+
+    const movieDisplay = document.querySelector("#movieDisplay");
+    const searchInput = document.querySelector("#searchInput");
+    const sortSelect = document.querySelector("#sortSelect");
+
+    const dialog = document.querySelector("#movieDialog");
+    const form = document.querySelector("#movieForm");
+    const toggleBtn = document.querySelector("#toggleForm");
+    const closeBtn = document.querySelector("#closeDialog");
+
+    const template = Handlebars.compile(document.querySelector("#movie-template").innerHTML);
+
+    const saveData = () => {
+      localStorage.setItem("movies", JSON.stringify(movies));
+    };
+
+    const renderMovies = (data = movies) => {
+      movieDisplay.innerHTML = template(data);
+
+      document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const index = e.currentTarget.dataset.index;
+          movies.splice(index, 1);
+          saveData();
+          applyFilters();
+        });
+      });
+    };
+
+    const applyFilters = () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      const sortValue = sortSelect.value;
+
+      let filtered = movies.filter(m =>
+        m.title.toLowerCase().includes(searchTerm)
+      );
+
+      if (sortValue === "year-asc") filtered.sort((a, b) => a.year - b.year);
+      if (sortValue === "year-desc") filtered.sort((a, b) => b.year - a.year);
+      if (sortValue === "title-asc") filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+      renderMovies(filtered);
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const newMovie = {
+        title: form.elements.title.value,
+        director: form.elements.director.value,
+        year: parseInt(form.elements.year.value),
+        base: form.elements.base.value,
+        hover: form.elements.hover.value
+      };
+
+      movies.push(newMovie);
+      saveData();
+
+      form.reset();
+      dialog.close();
+      applyFilters();
+    });
+
+    toggleBtn.addEventListener("click", () => dialog.showModal());
+    closeBtn.addEventListener("click", () => dialog.close());
+
+    searchInput.addEventListener("input", applyFilters);
+    sortSelect.addEventListener("change", applyFilters);
+
+    applyFilters();
+  </script>
+</body>
+
+</html>

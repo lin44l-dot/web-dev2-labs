@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Website </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.css">
+  <link rel="stylesheet" href="css/semantic.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+
+
+
+</head>
+
+<body>
+  <div class="ui grid container">
+    <div id="container">
+      <header class="ui tablet reversed computer reversed row">
+        <h1>My Personal Website</h1>
+
+
+
+      </header>
+
+
+      <nav>
+        <ul>
+          <li><a href="index.html" id="linkhome">Home</a></li>
+          <li><a href="aboutme.html" id="linkabout">About Me</a></li>
+          <li><a href="hobbies.html" id="linkhobbie">Hobbies</a></li>
+          <li><a href="travelling.html" id="linktravel">Places Travelled </a></li>
+          <li><a href="contact.html">Contact Me</a></li>
+
+        </ul>
+      </nav>
+
+      <main>
+        <h2>Intro</h2>
+        <p>Hello!! I'm Lina and welcome to my website!! this website will be displaying my intrests and sharing my life.
+        </p>
+        <h2 id="welcomeMessage"></h2>
+        <div class="rollover-container">
+          <img id="rolloverImage" src="images/hello1.jpg" alt="Rollover Image">
+        </div>
+      </main>
+
+
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.js"></script>
+
+
+  <script src="js/semantic.min.js"></script>
+  <script>
+    let name = localStorage.getItem("username");
+
+    if (!name) {
+      name = prompt("Enter your name:");
+      localStorage.setItem("username", name);
+    }
+
+    const welcomeMessage = document.querySelector("#welcomeMessage");
+
+    const hour = new Date().getHours();
+
+    let greeting = "";
+
+    if (hour < 12) greeting = "Good Morning";
+    else if (hour < 18) greeting = "Good Afternoon";
+    else greeting = "Good Evening";
+
+    welcomeMessage.textContent = `${greeting}, ${name}!`;
+
+    const img = document.getElementById("rolloverImage");
+
+    img.addEventListener("mouseover", function () {
+      img.src = "images/hello2.jpg";
+      img.style.transform = "scale(1)";
+    });
+
+    img.addEventListener("mouseout", function () {
+      img.src = "images/hello1.jpg";
+      img.style.transform = "scale(1)";
+    });
+  </script>
+</body>
+
+</html>

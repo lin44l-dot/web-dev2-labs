@@ -1,0 +1,48 @@
+<html>
+
+<head>
+    <title>Image Carousel</title>
+    <style>
+        body {
+            background-color: white;
+        }
+
+        #container {
+            margin: 1em auto;
+            padding: 1em;
+            width: 80%;
+            border: solid green;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+        }
+		
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <header>
+            <h1>Art</h1>
+        </header>
+        <div class="carousel">
+            <div class="img-wrap">
+                <img src="images/photo1.jpg">
+                <img src="images/photo2.jpg">
+                <img src="images/photo3.jpg">
+                <img src="images/photo4.jpg">
+                <img src="images/photo5.jpg">
+                <img src="images/photo6.jpg">
+            </div>
+            <button class="prev">‹</button>
+            <button class="next">›</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

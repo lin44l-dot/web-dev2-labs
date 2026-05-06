@@ -66,10 +66,18 @@
     }
 
     #display {
-      flex: 1;
-      margin: 2em 5em;
-    }
-	
+   flex:1;
+   margin: 2em 5em;
+   opacity: 1;
+   transform: translateY(0) scale(1);
+   transition: opacity 0.3s ease, transform 0.3s ease; 
+}
+/* when hiding (slide down) */
+#display.hide {
+   opacity: 0;
+   transform: translateY(50px) scale(0.97);
+}
+
   </style>
 </head>
 
@@ -121,6 +129,48 @@
       <img src="images/photo1.jpg" alt="image" id="display">
     </div>
   </div>
+<script>
+
+let gallery =  document.querySelector('#gallery');
+let source = document.querySelector('#display');
+let isAnimating = false;
+
+gallery.addEventListener('click', (evt) => {
+  if (isAnimating) return;
+
+  const img = evt.target.closest('img');
+  if (!img) return;
+
+  evt.preventDefault();
+
+  const link = img.closest('a');
+  if (!link) return;
+
+  isAnimating = true;
+
+  source.classList.add('hide');
+
+  setTimeout(() => {
+   const newImg = new Image();
+   newImg.src = link.href;
+
+   newImg.onload = () => {
+     source.src = link.href;
+     source.classList.remove('hide');
+     isAnimating = false;
+   };
+
+   newImg.onerror = () => {
+     // fallback: still show something and unlock
+     source.classList.remove('hide');
+     isAnimating = false;
+   };
+  }, 300);
+
+});
+
+</script>
+
 
 </body>
 

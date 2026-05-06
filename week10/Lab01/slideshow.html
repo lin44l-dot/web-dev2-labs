@@ -23,7 +23,49 @@
     header {
       text-align: center;
     }
-	
+    .carousel {
+    position: relative;
+    overflow: hidden;
+    width: calc(2 * 400px + 1 * 30px);
+    margin: auto;
+    padding: 1em 0;
+}
+
+.slides {
+    display: flex;
+    gap: 30px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+    flex: 0 0 400px;
+    height: 400px;
+}
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  color: black;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+    background: rgba(255,255,255, 0.5);
+}
+
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+
   </style>
 </head>
 
@@ -47,7 +89,36 @@
       <button class="next">›</button>
     </div>
   </div>
-  
+  <script>
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+  const slides = document.querySelector(".slides");
+  const images = document.querySelectorAll(".slides img");
+
+  let index = 0;
+  const total = images.length;
+  const visibleCount = 2;
+
+  const updateSlide = () => {
+     const imageWidth = images[0].clientWidth;
+     const gap = parseInt(getComputedStyle(slides).gap) || 0;
+
+     const moveAmount = index * (imageWidth + gap);
+     slides.style.transform = translateX(-${moveAmount}px);
+  };
+
+  next.addEventListener('click', () => {
+     index < total - visibleCount ? index += visibleCount : index = 0;
+     updateSlide();
+  });
+
+  prev.addEventListener('click', () => {
+     index > 0 ? index -= visibleCount : index = total - visibleCount;
+     updateSlide();
+  });
+
+</script>
+
 </body>
 
 </html>

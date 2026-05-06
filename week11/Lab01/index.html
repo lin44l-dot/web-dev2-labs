@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css">
+
+  <style>
+    #container {
+      width: 80%;
+      margin: 1em auto;
+      border: solid black;
+      padding: 1em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container">
+    <header>
+      <h1>Art</h1>
+    </header>
+    <img-comparison-slider>
+      <img slot="first" src="images/before.jpg" alt="before">
+      <img slot="second" src="images/after.jpg" alt="after">
+    </img-comparison-slider>
+
+  </div>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js">
+</script>
+
+</html>

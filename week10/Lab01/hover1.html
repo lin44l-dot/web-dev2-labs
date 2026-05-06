@@ -26,7 +26,16 @@
             padding: 1em;
             flex-wrap: wrap;
         }
-		
+#gallery img {
+    transition: opacity .8s ease, transform .8s ease;
+    opacity: 0.5;
+}
+
+#gallery img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
     </style>
 </head>
 
